@@ -104,7 +104,7 @@
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in, topsep=0pt, itemsep=0pt, parsep=0pt]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in, topsep=0pt, itemsep=1pt, parsep=0pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-6pt}}
 
 %-------------------------------------------
@@ -168,6 +168,7 @@
 \resumeItem{Added FDCAN support to CANpiler and implemented message routing and filtering for standard and extended IDs.}
 \resumeItem{Integrated FIL into the firmware build to run named CAN scenarios against simulated boards.}
 \resumeItem{Parallelized GoogleTest/CTest builds and integrated sanitizers and code coverage into GitHub Actions.}
+\resumeItem{Built a Yocto Linux image for the Raspberry Pi CM5 with PREEMPT\_RT, 1\,kHz timers, and integrated kernel drivers for the SPI-to-CAN interface. Added a QEMU build with virtual CAN for testing.}
 \resumeItemListEnd
 
 % \resumeProjectHeading
@@ -193,6 +194,7 @@
 {\href{https://github.com/ronakpjain/roco}{\uline{Roco}}}{November 2026 -- Present}
 \resumeItemListStart
 \resumeItem{Designed a dual-hart RV32IMA SoC in SystemVerilog for the Lattice ECP5 with five-stage pipelines, coherent write-back caches, and an AXI4 crossbar.}
+\resumeItem{Connected the two 48\,MHz cores to a 96\,MHz SDRAM controller through an AXI clock-domain bridge.}
 \resumeItem{Implemented Sv32 virtual memory, M/S/U privilege levels, and a subset of the Zve32x vector extension.}
 \resumeItem{Wrote a C++20 C compiler, assembler, and linker targeting RV32IMA with automatic vectorization of counted loops.}
 \resumeItem{Built a dual-hart supervisor kernel with isolated user processes, a 2\,MiB RAM filesystem, a shell, and an in-guest C compiler and kernel linker.}
