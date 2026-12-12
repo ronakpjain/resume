@@ -188,6 +188,7 @@
 \resumeItem{Implemented exact and bounded-skew scheduling across virtual CAN and CAN FD networks, recording simulated timestamps and monotonic sequence numbers in JSONL traces to reproduce CAN frame ordering across boards.}
 \resumeItem{Implemented AArch64 and x86-64 JIT backends with optional profile-guided optimization and a checked execution path for unsupported instructions, preserving firmware behavior when switching between JIT and interpreter.}
 \resumeItem{Implemented the GDB remote serial protocol with breakpoints, watchpoints, flash programming, and semihosting.}
+\resumeItem{Built a raylib console to inspect GPIO and ADC state, decode CAN frames with DBC files, and plot live signals.}
 \resumeItem{Validated emulator behavior with differential tests, sanitizers, and STM32G4 hardware tests over ST-Link.}
 \resumeItemListEnd
 
@@ -196,6 +197,7 @@
 \resumeItemListStart
 \resumeItem{Designed a dual-hart RV32IMA SoC in SystemVerilog for the Lattice ECP5 with five-stage pipelines, 2\,KiB I-caches, coherent 4\,KiB write-back D-caches, and a nine-master AXI4 crossbar with per-slave round-robin arbitration.}
 \resumeItem{Bridged both 48\,MHz cores to a 96\,MHz SDRAM controller with per-channel AXI handshakes and burst buffering.}
+\resumeItem{Implemented SPI flash boot with CRC-32 validation and automatic UART fallback for missing or corrupt images.}
 \resumeItem{Implemented Sv32 translation with hardware page-table walkers, TLBs, M/S/U privilege levels, and trap delegation.}
 \resumeItem{Wrote a C compiler, assembler, and linker in C++20 with counted-loop auto-vectorization for the Zve32x subset.}
 \resumeItem{Built a dual-hart supervisor kernel with Sv32 user isolation, a 2\,MiB RAM filesystem, and an interactive shell. Added an in-guest C compiler and kernel linker to rebuild and warm-boot the kernel without an external toolchain.}
