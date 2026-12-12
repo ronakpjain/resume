@@ -163,11 +163,11 @@
 \resumeProjectHeading
 {\href{https://github.com/PurdueElectricRacing/monorepo}{\uline{Purdue Electric Racing}}}{September 2024 -- Present}
 \resumeItemListStart
-\resumeItem{Architected a CAN bootloader and DaqApp update workflow for six STM32G474 nodes with generated transports, CRC/vector validation, metadata commits, and reset-safe recovery.}
-\resumeItem{Implemented STM32G4 HALs for flash, ADC, USB, SPI, and USART with DMA-backed transfers, input validation, and dedicated hardware test targets.}
-\resumeItem{Integrated firmware testing with CMake, GoogleTest/CTest, C23 shims, sanitizers, coverage, and GitHub Actions.}
-\resumeItem{Expanded the CAN library to support FDCAN, route and filter messages, and handle standard and extended identifiers.}
-\resumeItem{Configured a Yocto/KAS Raspberry Pi CM5 PREEMPT\_RT image with 1\,kHz timers and PPS support, and automated cached WIC builds in GitHub Actions.}
+\resumeItem{Built a CAN bootloader and DaqApp update workflow for six STM32G474 nodes with CRC and vector validation, metadata commits, and reset-safe recovery.}
+\resumeItem{Wrote STM32G4 drivers for flash, ADC, SPI, USB, and external interrupts and added hardware test targets.}
+\resumeItem{Added FDCAN support to CANpiler and implemented message routing and filtering for standard and extended IDs.}
+\resumeItem{Integrated FIL into the firmware build to run named CAN scenarios against simulated boards.}
+\resumeItem{Parallelized GoogleTest/CTest builds and integrated sanitizers and code coverage into GitHub Actions.}
 \resumeItemListEnd
 
 % \resumeProjectHeading
@@ -183,8 +183,8 @@
 {\href{https://github.com/ronakpjain/fil}{\uline{FIL}}}{July 2026 -- Present}
 \resumeItemListStart
 \resumeItem{Engineered a C++20 instruction-level STM32G4/Cortex-M4F emulator executing real ARM ELF firmware, modeling Thumb decoding, exceptions, memory, and clocked peripherals.}
-\resumeItem{Developed a deterministic discrete-event engine running six boards over virtual FDCAN, with live CAN injection, timestamped tracing, and parallel scheduler lanes.}
-\resumeItem{Implemented cross-platform AArch64/x86-64 JIT compilation, speculative execution, and reversible memory transactions, reaching 4.8$\times$ real-time on a 194M-instruction workload.}
+\resumeItem{Built a deterministic scheduler for multi-board CAN and CAN FD networks with exact and bounded-skew modes, live frame injection, and timestamped JSONL traces.}
+\resumeItem{Implemented native JIT execution for AArch64 and x86-64 with optional profile-guided optimization and checked execution for unsupported instructions.}
 \resumeItem{Added a GDB remote-protocol server with breakpoints, watchpoints, flash programming, and semihosting.}
 \resumeItem{Validated with differential tests, GoogleTest/CTest, sanitizers, and comparison against ST-Link hardware.}
 \resumeItemListEnd
@@ -192,21 +192,18 @@
 \resumeProjectHeading
 {\href{https://github.com/ronakpjain/roco}{\uline{Roco}}}{November 2026 -- Present}
 \resumeItemListStart
-\resumeItem{Designed a five-stage pipelined RV32IMA processor in SystemVerilog for a Lattice ECP5 FPGA, adding vector and atomic units, a bimodal predictor, forwarding, and CSR/trap logic.}
-\resumeItem{Implemented M/S/U privilege and Sv32 virtual memory with TLB-backed translation, a hardware page-table walker, trap delegation, and timer interrupts.}
-\resumeItem{Built a system-on-chip with write-back caches, an arbitrated SDRAM controller, memory-mapped peripherals, and a CRC-checked UART bootloader, routed at 72\,MHz.}
-\resumeItem{Wrote a from-scratch C++20 C compiler, assembler, and linker emitting RV32IMA binaries for the core.}
-\resumeItem{Validated the core and cached SoC with 118 RISC-V ISA tests and 1.4 CPI on warmed dependency loops.}
-\resumeItem{Designed a PCB that shares one USB-C connector through a hub between JTAG/UART and a synchronous FIFO bridge, adding a full-speed USB-A host port and power-isolated buses.}
+\resumeItem{Designed a dual-hart RV32IMA SoC in SystemVerilog for the Lattice ECP5 with five-stage pipelines, coherent write-back caches, and an AXI4 crossbar.}
+\resumeItem{Implemented Sv32 virtual memory, M/S/U privilege levels, and a subset of the Zve32x vector extension.}
+\resumeItem{Wrote a C++20 C compiler, assembler, and linker targeting RV32IMA with automatic vectorization of counted loops.}
+\resumeItem{Built a dual-hart supervisor kernel with isolated user processes, a 2\,MiB RAM filesystem, a shell, and an in-guest C compiler and kernel linker.}
+\resumeItem{Built a C11 functional model for OS development and differential testing against Verilator RTL.}
 \resumeItemListEnd
 
 % \resumeProjectHeading
 % {\href{https://github.com/ronakpjain/ronfire}{\uline{Ronfire}}}{May 2025 -- Present}
 % \resumeItemListStart
-% \resumeItem{Engineered an asynchronous HTTP server in Rust using Tokio and Unix domain sockets, achieving 4,100+ requests/sec and 1.65 GB/s throughput on benchmark workloads.}
-% \resumeItem{Architected modular HTTP, transport, static-file, and plugin subsystems with trait-based interfaces, feature-gated compilation, configurable handler registration, and exact-route dispatch.}
-% \resumeItem{Developed an HTTP reverse-proxy plugin with restricted redirects, bounded response sizes, request timeouts, concurrency-safe TTL caching, and stale-cache fallback.}
-% \resumeItem{Implemented HTTP/1.1 persistent connections, pipelined request framing, byte-range and HEAD responses, and secure file serving with path traversal and symlink escape protection.}
+% \resumeItem{Built a C++20 HTTP server with Unix socket and TCP listeners, HTTP/2 multiplexing, and TLS certificate selection by hostname.}
+% \resumeItem{Implemented fixed upstream routes with caching and a host/path reverse proxy with bounded bodies and HTTPS verification.}
 % \resumeItemListEnd
 
 % \resumeProjectHeading
