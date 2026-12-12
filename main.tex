@@ -104,7 +104,7 @@
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in, topsep=0pt, itemsep=1pt, parsep=0pt]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.28in, rightmargin=0.10in, topsep=0pt, itemsep=2pt, parsep=0pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-6pt}}
 
 %-------------------------------------------
@@ -130,7 +130,8 @@
 {Relevant Coursework:}{Computer Design and Prototyping, Compilers and Translator Writing Systems, \\ ASIC Design Lab, Operating Systems, Microprocessor Systems and Interfacing}
 \resumeSubHeadingListEnd
 
-% %-----------EXPERIENCE-----------
+%-----------EXPERIENCE-----------
+\vspace{-19pt}
 \section{Experience}
 \resumeSubHeadingListStart
 
@@ -138,11 +139,11 @@
 {Software Engineering Intern}{May 2026 -- August 2026}
 {Tesla}{Palo Alto, CA}
 \resumeItemListStart
-\resumeItem{Designed and integrated V2G PowerShare firmware for new charging products in a shared monorepo, defining structured component interfaces with Protocol Buffers.}
-\resumeItem{Developed firmware for Arm Cortex-M33 and Cortex-A55 platforms, integrating FreeRTOS, Embedded Linux, Buildroot, CAN communication, and gRPC service interfaces.}
-\resumeItem{Orchestrated asynchronous Rust components with Tokio to coordinate concurrent charging-system operations.}
-\resumeItem{Streamlined firmware integration and delivery by automating builds and test execution through CI/CD and AI-assisted development workflows, improving reliability.}
-\resumeItem{Authored unit and processor-in-the-loop tests, cutting validation setup time by 30\%.}
+\resumeItem{Developed embedded firmware for Tesla charging products in a shared codebase across multiple hardware platforms.}
+\resumeItem{Defined component interfaces with Protocol Buffers and integrated firmware services across embedded Linux and real-time operating systems.}
+\resumeItem{Developed asynchronous Rust components using Tokio to coordinate concurrent charging operations.}
+\resumeItem{Automated firmware builds and test execution in CI/CD for multiple charging products in a shared monorepo.}
+\resumeItem{Wrote unit and processor-in-the-loop tests for charging firmware, reducing validation setup time by 30\%.}
 \resumeItemListEnd
 
 % \resumeSubheading
@@ -163,12 +164,12 @@
 \resumeProjectHeading
 {\href{https://github.com/PurdueElectricRacing/monorepo}{\uline{Purdue Electric Racing}}}{September 2024 -- Present}
 \resumeItemListStart
-\resumeItem{Built a CAN bootloader and DaqApp update workflow for six STM32G474 nodes with CRC and vector validation, metadata commits, and reset-safe recovery.}
-\resumeItem{Wrote STM32G4 drivers for flash, ADC, SPI, USB, and external interrupts and added hardware test targets.}
-\resumeItem{Added FDCAN support to CANpiler and implemented message routing and filtering for standard and extended IDs.}
-\resumeItem{Integrated FIL into the firmware build to run named CAN scenarios against simulated boards.}
-\resumeItem{Parallelized GoogleTest/CTest builds and integrated sanitizers and code coverage into GitHub Actions.}
-\resumeItem{Built a Yocto Linux image for the Raspberry Pi CM5 with PREEMPT\_RT, 1\,kHz timers, and integrated kernel drivers for the SPI-to-CAN interface. Added a QEMU build with virtual CAN for testing.}
+\resumeItem{Built a CAN bootloader and DaqApp updater for six STM32G474 nodes. Validated image CRCs, vector tables, and metadata before booting, keeping nodes in recovery mode after an interrupted update or a failed image integrity check.}
+\resumeItem{Implemented STM32G4 flash, ADC, SPI, USB, and EXTI drivers with DMA transfers and on-target hardware tests.}
+\resumeItem{Extended CANpiler to generate STM32G4 FDCAN routing and acceptance filters for 11-bit and 29-bit CAN IDs.}
+\resumeItem{Integrated FIL into the firmware build to replay named CAN test scenarios across simulated STM32G474 nodes.}
+\resumeItem{Parallelized CMake test builds and ran GoogleTest suites with CTest, sanitizers, and coverage in GitHub Actions.}
+\resumeItem{Built a Yocto Linux 6.12 image for the Raspberry Pi CM5 with PREEMPT\_RT, 1\,kHz timers, GPIO pulse-per-second input, and SPI-to-CAN kernel drivers. Configured a QEMU target with virtual CAN for testing SocketCAN offline.}
 \resumeItemListEnd
 
 % \resumeProjectHeading
@@ -183,22 +184,22 @@
 \resumeProjectHeading
 {\href{https://github.com/ronakpjain/fil}{\uline{FIL}}}{July 2026 -- Present}
 \resumeItemListStart
-\resumeItem{Engineered a C++20 instruction-level STM32G4/Cortex-M4F emulator executing real ARM ELF firmware, modeling Thumb decoding, exceptions, memory, and clocked peripherals.}
-\resumeItem{Built a deterministic scheduler for multi-board CAN and CAN FD networks with exact and bounded-skew modes, live frame injection, and timestamped JSONL traces.}
-\resumeItem{Implemented native JIT execution for AArch64 and x86-64 with optional profile-guided optimization and checked execution for unsupported instructions.}
-\resumeItem{Added a GDB remote-protocol server with breakpoints, watchpoints, flash programming, and semihosting.}
-\resumeItem{Validated with differential tests, GoogleTest/CTest, sanitizers, and comparison against ST-Link hardware.}
+\resumeItem{Built a C++20 Cortex-M4F emulator that executes unmodified STM32G474 ELF firmware, decoding Thumb-16/32 instructions and modeling exception entry and return, NVIC priorities, SysTick, DMA, timers, and FDCAN.}
+\resumeItem{Implemented exact and bounded-skew scheduling across virtual CAN and CAN FD networks, recording simulated timestamps and monotonic sequence numbers in JSONL traces to reproduce CAN frame ordering across boards.}
+\resumeItem{Implemented AArch64 and x86-64 JIT backends with optional profile-guided optimization and a checked execution path for unsupported instructions, preserving firmware behavior when switching between JIT and interpreter.}
+\resumeItem{Implemented the GDB remote serial protocol with breakpoints, watchpoints, flash programming, and semihosting.}
+\resumeItem{Validated emulator behavior with differential tests, sanitizers, and STM32G4 hardware tests over ST-Link.}
 \resumeItemListEnd
 
 \resumeProjectHeading
 {\href{https://github.com/ronakpjain/roco}{\uline{Roco}}}{November 2026 -- Present}
 \resumeItemListStart
-\resumeItem{Designed a dual-hart RV32IMA SoC in SystemVerilog for the Lattice ECP5 with five-stage pipelines, coherent write-back caches, and an AXI4 crossbar.}
-\resumeItem{Connected the two 48\,MHz cores to a 96\,MHz SDRAM controller through an AXI clock-domain bridge.}
-\resumeItem{Implemented Sv32 virtual memory, M/S/U privilege levels, and a subset of the Zve32x vector extension.}
-\resumeItem{Wrote a C++20 C compiler, assembler, and linker targeting RV32IMA with automatic vectorization of counted loops.}
-\resumeItem{Built a dual-hart supervisor kernel with isolated user processes, a 2\,MiB RAM filesystem, a shell, and an in-guest C compiler and kernel linker.}
-\resumeItem{Built a C11 functional model for OS development and differential testing against Verilator RTL.}
+\resumeItem{Designed a dual-hart RV32IMA SoC in SystemVerilog for the Lattice ECP5 with five-stage pipelines, 2\,KiB I-caches, coherent 4\,KiB write-back D-caches, and a nine-master AXI4 crossbar with per-slave round-robin arbitration.}
+\resumeItem{Bridged both 48\,MHz cores to a 96\,MHz SDRAM controller with per-channel AXI handshakes and burst buffering.}
+\resumeItem{Implemented Sv32 translation with hardware page-table walkers, TLBs, M/S/U privilege levels, and trap delegation.}
+\resumeItem{Wrote a C compiler, assembler, and linker in C++20 with counted-loop auto-vectorization for the Zve32x subset.}
+\resumeItem{Built a dual-hart supervisor kernel with Sv32 user isolation, a 2\,MiB RAM filesystem, and an interactive shell. Added an in-guest C compiler and kernel linker to rebuild and warm-boot the kernel without an external toolchain.}
+\resumeItem{Developed a C11 model of both harts, SDRAM, and APB4 peripherals for differential testing against Verilator RTL.}
 \resumeItemListEnd
 
 % \resumeProjectHeading
@@ -221,12 +222,10 @@
 %-----------PROGRAMMING SKILLS-----------
 \section{Technical Skills}
 \begin{itemize}[leftmargin=0.15in, label={}]
-\small\linespread{0.9}\selectfont\item{
-\textbf{Languages:} SystemVerilog, C, C++, Rust, Python, Lua \\
-\textbf{Hardware \& Embedded:} FPGA, RISC-V, PCB design, Arm Cortex-M, STM32, FreeRTOS \\
-\textbf{Interfaces \& Peripherals:} CAN/FDCAN, SPI, USART, USB, ADC, DMA \\
-\textbf{Systems:} Linux, Embedded Linux, PREEMPT\_RT, Yocto, KAS, Buildroot \\
-\textbf{Build \& Verification:} Yosys, Verilator, Icarus Verilog, GoogleTest, CMake, Docker, GitHub Actions
+\small\item{
+\textbf{Languages:} C, C++, Rust, Python, SystemVerilog \\
+\textbf{Hardware:} RISC-V, Arm Cortex-M, STM32, FPGA design, CAN FD, SPI, USB \\
+\textbf{Systems \& Verification:} Embedded Linux, FreeRTOS, Yocto, Verilator, Yosys, GDB, GoogleTest
 }
 \end{itemize}
 
