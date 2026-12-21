@@ -56,8 +56,9 @@
 
 % Sections formatting
 \titleformat{\section}{
-  \vspace{-5pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+  \scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
 
 % Ensure that generate pdf is machine readable/ATS parsable
 \pdfgentounicode=1
@@ -68,12 +69,12 @@
   \item #1
 }
 
-\newcommand{\resumeSubheading}[5][0pt]{
-  \vspace{-2pt}\item
+\newcommand{\resumeSubheading}[4]{
+  \item
     \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#2} & #3 \\[#1]
-      \textit{\small#4} & \textit{\small #5} \\
-    \end{tabular*}\vspace{\dimexpr-7pt-#1\relax}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}
 }
 
 \newcommand{\resumeSubSubheading}[2]{
@@ -85,27 +86,28 @@
 
 
 \newcommand{\resumeSubSubheadingLeft}[2]{
-    \item
-    \begin{description}[leftmargin=!,labelwidth=\widthof{\small\bfseries #1}]
+    \par\small\vspace{-4pt}
+    \begin{description}[nosep,leftmargin=!,labelwidth=\widthof{\small\bfseries #1}]
         \item[\small #1]{\textit{\small  #2}}
     \end{description}
 }
 
 \newcommand{\resumeProjectHeading}[2]{
-    \par\vspace{2pt}\item
+    \item
         \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
             \textbf{#1} & #2 \\
-    \end{tabular*}\vspace{-1pt}
+    \end{tabular*}
 }
 
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}, nosep, itemsep=5pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.28in, rightmargin=0.10in, topsep=0pt, itemsep=1pt, parsep=0pt]\small}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-6pt}}
+\newcommand{\resumeItemListStart}{\par\vspace{2pt}\begingroup\small
+  \begin{itemize}[leftmargin=0.28in, rightmargin=0.10in, nosep, itemsep=1pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\endgroup}
 
 %-------------------------------------------
 %%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -113,15 +115,14 @@
 \begin{document}
 
 %----------HEADING----------
-\begin{center}
+{\centering
 	\textbf{\Huge \scshape Ronak Jain} \\ \vspace{1pt}
 	\small U.S. Citizen $|$ 617-840-1096 $|$ \href{mailto:ronak@ronakpjain.com}{\uline{ronak}} @ \href{https://ronakpjain.com}{\uline{ronakpjain.com}} $|$
 	\href{https://github.com/ronakpjain}{\uline{github.com/ronakpjain}} $|$
 	\href{https://www.linkedin.com/in/ronakpjain}{\uline{linkedin.com/in/ronakpjain}}
-\end{center}
+\par}
 
 %-----------EDUCATION-----------
-\vspace{-5pt}
 \section{Education}
 \resumeSubHeadingListStart
 \resumeSubheading
@@ -132,11 +133,10 @@
 \resumeSubHeadingListEnd
 
 %-----------EXPERIENCE-----------
-\vspace{-13pt}
 \section{Experience}
 \resumeSubHeadingListStart
 
-\resumeSubheading[-2pt]
+\resumeSubheading
 {Software Engineering Intern}{May 2026 -- August 2026}
 {Tesla}{Palo Alto, CA}
 \resumeItemListStart
@@ -223,8 +223,8 @@
 
 
 %-----------PROGRAMMING SKILLS-----------
-\vspace{-6pt}
 \section{Technical Skills}
+\vspace{2.5pt}
 \begin{itemize}[leftmargin=0.15in, label={}, nosep]
 \small\item{
 \textbf{Languages:} C, C++, Rust, Python, SystemVerilog \\
