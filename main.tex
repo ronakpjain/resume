@@ -65,7 +65,7 @@
 %-------------------------
 % Custom commands
 \newcommand{\resumeItem}[1]{
-  \item\small{#1}
+  \item #1
 }
 
 \newcommand{\resumeSubheading}[5][0pt]{
@@ -92,10 +92,10 @@
 }
 
 \newcommand{\resumeProjectHeading}[2]{
-    \par\vspace{3pt}\item
+    \par\vspace{2pt}\item
         \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
             \textbf{#1} & #2 \\
-    \end{tabular*}\vspace{2pt}
+    \end{tabular*}\vspace{-1pt}
 }
 
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
@@ -104,7 +104,7 @@
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.28in, rightmargin=0.10in, topsep=0pt, itemsep=0.75pt, parsep=0pt]\small\setlength{\baselineskip}{11pt}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.28in, rightmargin=0.10in, topsep=0pt, itemsep=1pt, parsep=0pt]\small}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-6pt}}
 
 %-------------------------------------------
@@ -121,6 +121,7 @@
 \end{center}
 
 %-----------EDUCATION-----------
+\vspace{-5pt}
 \section{Education}
 \resumeSubHeadingListStart
 \resumeSubheading
@@ -131,7 +132,7 @@
 \resumeSubHeadingListEnd
 
 %-----------EXPERIENCE-----------
-\vspace{-19pt}
+\vspace{-13pt}
 \section{Experience}
 \resumeSubHeadingListStart
 
