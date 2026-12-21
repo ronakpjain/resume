@@ -3,36 +3,35 @@ name: Build and Release Resume
 on:
   push:
     branches: [main]
+    paths:
+      - main.tex
+      - .github/workflows/latex-release.yml
 
 permissions:
   contents: write
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v6
 
     - name: Compile LaTeX
-      uses: xu-cheng/latex-action@v2
-      with:
-        root_file: main.tex
-
-    - name: Get timestamp
-      id: time
+      shell: bash
       run: |
-        echo "timestamp=$(date -u +'%Y-%m-%d_%H-%M')" >> $GITHUB_OUTPUT
-
-    - name: Rename PDF
-      run: |
-        mv main.pdf "Ronak_Jain_Resume.pdf"
+        curl --fail --silent --show-error --location --retry 3 \
+          https://github.com/rstudio/tinytex-releases/releases/download/v2026.12.04/TinyTeX-linux-x86_64-v2026.12.04.tar.xz \
+          | tar -xJ -C "$RUNNER_TEMP"
+        export PATH="$RUNNER_TEMP/.TinyTeX/bin/x86_64-linux:$PATH"
+        latexmk -pdf -halt-on-error \
+          -interaction=nonstopmode -jobname=Ronak_Jain_Resume main.tex
 
     - name: Create Release
-      uses: ncipollo/release-action@v1
-      with:
-        tag: build-${{ steps.time.outputs.timestamp }}
-        name: Resume Build ${{ steps.time.outputs.timestamp }}
-        artifacts: Ronak_Jain_Resume.pdf
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        timestamp=$(date -u +'%Y-%m-%d_%H-%M')
+        gh release create "build-$timestamp-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+          Ronak_Jain_Resume.pdf --target "$GITHUB_SHA" \
+          --title "Resume Build $timestamp" --notes ""

@@ -104,7 +104,7 @@
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.28in, rightmargin=0.10in, topsep=0pt, itemsep=2pt, parsep=0pt]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.28in, rightmargin=0.10in, topsep=0pt, itemsep=1.5pt, parsep=0pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-6pt}}
 
 %-------------------------------------------
@@ -164,18 +164,18 @@
 \resumeProjectHeading
 {\href{https://github.com/PurdueElectricRacing/monorepo}{\uline{Purdue Electric Racing}}}{September 2024 -- Present}
 \resumeItemListStart
-\resumeItem{Built a CAN bootloader and DaqApp updater for six STM32G474 nodes. Validated image CRCs, vector tables, and metadata before booting, keeping nodes in recovery mode after an interrupted update or a failed image integrity check.}
+\resumeItem{Built a CAN bootloader and DaqApp updater for six STM32G474 nodes. The bootloader checks image CRCs, vector tables, and metadata before booting and stays in recovery after interrupted updates or failed checks.}
 \resumeItem{Implemented STM32G4 flash, ADC, SPI, USB, and EXTI drivers with DMA transfers and on-target hardware tests.}
 \resumeItem{Extended CANpiler to generate STM32G4 FDCAN routing and acceptance filters for 11-bit and 29-bit CAN IDs.}
 \resumeItem{Integrated FIL into the firmware build to replay named CAN test scenarios across simulated STM32G474 nodes.}
-\resumeItem{Parallelized CMake test builds and ran GoogleTest suites with CTest, sanitizers, and coverage in GitHub Actions.}
-\resumeItem{Built a Yocto Linux 6.12 image for the Raspberry Pi CM5 with PREEMPT\_RT, 1\,kHz timers, GPIO pulse-per-second input, and SPI-to-CAN kernel drivers. Configured a QEMU target with virtual CAN for testing SocketCAN offline.}
+\resumeItem{Parallelized CMake test builds and configured GitHub Actions to run GoogleTest suites with CTest, sanitizers, and coverage.}
+\resumeItem{Built a Yocto Linux 6.12 image for the Raspberry Pi CM5 with PREEMPT\_RT, 1\,kHz timers, GPIO pulse-per-second input, and SPI-to-CAN kernel drivers. Configured a QEMU target with virtual CAN to test SocketCAN offline.}
 \resumeItemListEnd
 
 % \resumeProjectHeading
 % {\href{https://github.com/PurdueRM/Embedded-Control}{\uline{Purdue Robomasters}} -- Controls Subteam Lead}{August 2024 -- January 2026}
 % \resumeItemListStart
-% \resumeItem{Lead the controls subteam in developing high-performance firmware for STM32 microcontrollers using C, overseeing the complete software development lifecycle for robotic systems.}
+% \resumeItem{Led the controls subteam in developing high-performance firmware for STM32 microcontrollers using C, overseeing the complete software development lifecycle for robotic systems.}
 % \resumeItem{Carried out a refactor of the legacy codebase, establishing a modular interface to streamline the integration of a new, more powerful STM32H7 series microcontroller.}
 % \resumeItem{Architected and implemented advanced control algorithms, including PID and odometry, for omni-wheel and swerve-drive robots to achieve precise and fluid battlefield maneuverability.}
 % \resumeItem{Implemented and debugged firmware on-site during the annual Robomaster competition, adapting control logic in a high-pressure environment to meet changing strategic needs.}
@@ -185,10 +185,10 @@
 {\href{https://github.com/ronakpjain/fil}{\uline{FIL}}}{July 2026 -- Present}
 \resumeItemListStart
 \resumeItem{Built a C++20 Cortex-M4F emulator that executes unmodified STM32G474 ELF firmware, decoding Thumb-16/32 instructions and modeling exception entry and return, NVIC priorities, SysTick, DMA, timers, and FDCAN.}
-\resumeItem{Implemented exact and bounded-skew scheduling across virtual CAN and CAN FD networks, recording simulated timestamps and monotonic sequence numbers in JSONL traces to reproduce CAN frame ordering across boards.}
+\resumeItem{Implemented exact and bounded-skew scheduling for virtual CAN and CAN FD. JSONL traces record simulated timestamps and monotonic sequence numbers to reproduce frame ordering across boards.}
 \resumeItem{Implemented AArch64 and x86-64 JIT backends with optional profile-guided optimization and a checked execution path for unsupported instructions, preserving firmware behavior when switching between JIT and interpreter.}
 \resumeItem{Implemented the GDB remote serial protocol with breakpoints, watchpoints, flash programming, and semihosting.}
-\resumeItem{Built a raylib console to inspect GPIO and ADC state, decode CAN frames with DBC files, and plot live signals.}
+\resumeItem{Built a raylib console that inspects GPIO and ADC state, decodes CAN frames with DBC files, and plots live signals.}
 \resumeItem{Validated emulator behavior with differential tests, sanitizers, and STM32G4 hardware tests over ST-Link.}
 \resumeItemListEnd
 
