@@ -4,7 +4,7 @@ This repository contains my LaTeX resume, automatically compiled and released vi
 
 ## 🛠 Workflow
 
-When a push to `main` changes `main.tex` or the release workflow:
+When a push to `master` changes `main.tex` or the release workflow:
 
 - `latexmk` compiles `main.tex` using a prebuilt TinyTeX distribution.
 - The workflow attaches `Ronak_Jain_Resume.pdf` to a timestamped GitHub release.
